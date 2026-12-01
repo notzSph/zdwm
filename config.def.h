@@ -1,14 +1,16 @@
 /* See LICENSE file for copyright and license details. */
 
 /* MACROS */
-#define MODKEY Mod4Mask
-#define MODKEY2 Mod1Mask
+#define MODKEY  Mod4Mask
+#define ALT     Mod1Mask
+#define CTRL    ControlMask 
+#define SHIFT   ShiftMask
 
 #define TAGKEYS(KEY,TAG) \
-    { MODKEY,                       KEY,           view,           {.ui = 1 << TAG} }, \
-    { MODKEY|ControlMask,           KEY,           toggleview,     {.ui = 1 << TAG} }, \
-    { MODKEY|ShiftMask,             KEY,           tag,            {.ui = 1 << TAG} }, \
-    { MODKEY|ControlMask|ShiftMask, KEY,           toggletag,      {.ui = 1 << TAG} },
+    { MODKEY,            KEY, view      , {.ui = 1 << TAG} }, \
+    { MODKEY|CTRL,       KEY, toggleview, {.ui = 1 << TAG} }, \
+    { MODKEY|SHIFT,      KEY, tag       , {.ui = 1 << TAG} }, \
+    { MODKEY|CTRL|SHIFT, KEY, toggletag , {.ui = 1 << TAG} },
 
 /* HELPERS */
 
@@ -18,6 +20,7 @@
 /* Firefox */
 #define CMD_FF_DISCORD      "firefox --class FFDiscord  --no-remote -P discord  --new-window 'https://discord.com/channels/@me'"
 #define CMD_FF_DISCORDDEV   "firefox --class FFDev      --no-remote -P dev      --new-window 'https://discord.com/channels/1063059479245103218/1063524007451828314'"
+#define CMD_FOXMUX_DISCORD  "foxmux -P dev -n 6 -l horizgrid 'https://discord.com/channels/1063059479245103218/1063524007451828314' 'https://discord.com/channels/1063059479245103218/1063524007451828314' 'https://discord.com/channels/1063059479245103218/1063524007451828314' 'https://discord.com/channels/1063059479245103218/1063524007451828314''https://discord.com/channels/1063059479245103218/1063524007451828314''https://discord.com/channels/1063059479245103218/1063524007451828314'"
 #define CMD_FF_TV           "firefox --class FFTrading  --no-remote -P trading  --new-window 'https://tradingview.com/chart/jgs0xOGh'"
 #define CMD_FF_GENERIC      "firefox --class FFBrowser  --no-remote -P default  --new-window"
 #define CMD_FF_CHATGPT      "firefox --class FFDev      --no-remote -P dev      --new-window 'https://chat.openai.com'"
@@ -51,11 +54,11 @@ static const int lockfullscreen = 1;
 
 static const Layout layouts[] = {
 	/* symbol	arrange function */
-	{"", 		tile	},
-	{"", 		NULL	},
-	{"", 		monocle },
-	{"", 		tcl		},
-	{"#", 		horizgrid},
+	{"", 		tile	  },
+	{"", 		NULL	  },
+	{"", 		monocle   },
+	{"", 		tcl		  },
+	{"#", 		horizgrid },
 };
 
 /* Fonts */
@@ -132,90 +135,89 @@ static const char *termcmd[] = { "urxvt", NULL };
 /* KEYS */
 
 static const Key keys[] = {
-    /* modifier                     key             function        argument */
+    /* modifier            key             function        argument */
 
     /* Launchers */
-    { MODKEY,                       XK_r,           spawn,          {.v = dmenucmd } },
-    { MODKEY,                       XK_Return,      spawn,          {.v = termcmd } },
-    { MODKEY,                       XK_n,           spawn,          SHCMD("pcmanfm") },
+    { MODKEY,              XK_r,           spawn,          {.v = dmenucmd } },
+    { MODKEY,              XK_Return,      spawn,          {.v = termcmd } },
+    { MODKEY,              XK_n,           spawn,          SHCMD("pcmanfm") },
 
 	/* System */
-    { MODKEY|ShiftMask,             XK_c,           killclient,     {0} },
-    { MODKEY|ShiftMask,             XK_q,           quit,           {0} },
-	{ MODKEY|MODKEY2|ShiftMask,     XK_s,           spawn,          SHCMD("shutdown now")  },
-	{ MODKEY|MODKEY2|ShiftMask,     XK_r,           spawn,          SHCMD("reboot")		   },
+    { MODKEY|SHIFT,        XK_c,           killclient,     {0} },
+    { MODKEY|SHIFT,        XK_q,           quit,           {0} },
+	{ MODKEY|ALT|SHIFT,    XK_s,           spawn,          SHCMD("shutdown now")  },
+	{ MODKEY|ALT|SHIFT,    XK_r,           spawn,          SHCMD("reboot")		   },
     
 	/* Screen Recording */
-    { MODKEY,                       XK_F4,          spawn,          SHCMD("~/scripts/screenshot_full.sh")   },
-	{ MODKEY,                       XK_F5,          spawn,          SHCMD("~/scripts/record_full.sh")       },
-	{ MODKEY|ShiftMask,             XK_F4,          spawn,          SHCMD("~/scripts/screenshot_select.sh") },
-	{ MODKEY|ShiftMask,             XK_F5,          spawn,          SHCMD("~/scripts/record_select.sh")     },
-	{ MODKEY|MODKEY2|ShiftMask,     XK_F5,          spawn,          SHCMD("~/scripts/stop_record.sh")       },
-
-	/* Firefox */
-    { MODKEY,                       XK_d,           spawn,          SHCMD(CMD_FF_DISCORD)     },
-    { MODKEY|ShiftMask,             XK_d,           spawn,          SHCMD(CMD_FF_DISCORDDEV)  },
-    { MODKEY2|ShiftMask,            XK_t,           spawn,          SHCMD(CMD_FF_TELEGRAM)    },
-    { MODKEY2|ShiftMask,            XK_t,           spawn,          SHCMD(CMD_FF_TELEGRAM)    },
-    { MODKEY|ShiftMask,             XK_t,           spawn,          SHCMD(CMD_FF_TV)          },
-    { MODKEY,                       XK_f,           spawn,          SHCMD(CMD_FF_GENERIC)     },
-    { MODKEY,                       XK_g,           spawn,          SHCMD(CMD_FF_CHATGPT)     },
-    { MODKEY|ShiftMask,             XK_g,           spawn,          SHCMD(CMD_FF_GITHUB)      },
-    { MODKEY,                       XK_e,           spawn,          SHCMD(CMD_FF_EXCAL)       },
-    { MODKEY2,                      XK_n,           spawn,          SHCMD(CMD_FF_NOTION)      },
-    { MODKEY,                       XK_y,           spawn,          SHCMD(CMD_FF_YT)          },
-    { MODKEY,                       XK_s,           spawn,          SHCMD(CMD_FF_SPOTIFY)     },
+    { MODKEY,              XK_F4,          spawn,          SHCMD("~/scripts/screenshot_full.sh")   },
+	{ MODKEY,              XK_F5,          spawn,          SHCMD("~/scripts/record_full.sh")       },
+	{ MODKEY|SHIFT,        XK_F4,          spawn,          SHCMD("~/scripts/screenshot_select.sh") },
+	{ MODKEY|SHIFT,        XK_F5,          spawn,          SHCMD("~/scripts/record_select.sh")     },
+	{ MODKEY|ALT|SHIFT,    XK_F5,          spawn,          SHCMD("~/scripts/stop_record.sh")       },
+	
+    /* Firefox */
+    { MODKEY,              XK_d,           spawn,          SHCMD(CMD_FF_DISCORD)     },
+    { MODKEY|SHIFT,        XK_d,           spawn,          SHCMD(CMD_FF_DISCORDDEV)  },
+    { MODKEY|ALT,          XK_d,           spawn,          SHCMD(CMD_FOXMUX_DISCORD) },
+    { ALT|SHIFT,           XK_t,           spawn,          SHCMD(CMD_FF_TELEGRAM)    },
+    { ALT|SHIFT,           XK_t,           spawn,          SHCMD(CMD_FF_TELEGRAM)    },
+    { MODKEY|SHIFT,        XK_t,           spawn,          SHCMD(CMD_FF_TV)          },
+    { MODKEY,              XK_f,           spawn,          SHCMD(CMD_FF_GENERIC)     },
+    { MODKEY,              XK_g,           spawn,          SHCMD(CMD_FF_CHATGPT)     },
+    { MODKEY|SHIFT,        XK_g,           spawn,          SHCMD(CMD_FF_GITHUB)      },
+    { MODKEY,              XK_e,           spawn,          SHCMD(CMD_FF_EXCAL)       },
+    { ALT,                 XK_n,           spawn,          SHCMD(CMD_FF_NOTION)      },
+    { MODKEY,              XK_y,           spawn,          SHCMD(CMD_FF_YT)          },
+    { MODKEY,              XK_s,           spawn,          SHCMD(CMD_FF_SPOTIFY)     },
 
 	/* Topbar */
-    { MODKEY,                       XK_b,           togglebar,      {0} },
+    { MODKEY,              XK_b,           togglebar,      {0} },
 
     /* Stack */
-    { MODKEY,                       XK_j,           focusstack,     {.i = -1 } },
-    { MODKEY,                       XK_k,           focusstack,     {.i = +1 } },
-    { MODKEY|ShiftMask,             XK_j,           movestack,      {.i = -1 } },
-    { MODKEY|ShiftMask,             XK_k,           movestack,      {.i = +1 } },
+    { MODKEY,              XK_j,           focusstack,     {.i = -1 } },
+    { MODKEY,              XK_k,           focusstack,     {.i = +1 } },
+    { MODKEY|SHIFT,        XK_j,           movestack,      {.i = -1 } },
+    { MODKEY|SHIFT,        XK_k,           movestack,      {.i = +1 } },
+    
+    /* Multi-Monitor */
+    { MODKEY,              XK_i,           focusmon,       {.i = -1 } },
+    { MODKEY,              XK_o,           focusmon,       {.i = +1 } },
+    { MODKEY|SHIFT,        XK_i,           tagmon,         {.i = -1 } },
+    { MODKEY|SHIFT,        XK_o,           tagmon,         {.i = +1 } },
 	
 	/* Layout Tweaks */
-    { MODKEY2,                      XK_i,           incnmaster,     {.i = +1 } },
-    { MODKEY2,                      XK_d,           incnmaster,     {.i = -1 } },
-    { MODKEY,                       XK_h,           setmfact,       {.f = -0.05} },
-    { MODKEY,                       XK_l,           setmfact,       {.f = +0.05} },
-    { MODKEY|ShiftMask,             XK_Return,      zoom,           {0} },
-
-	/* Layout Selection */
-    { MODKEY,                       XK_t,           setlayout,      {.v = &layouts[0]} },
-    { MODKEY2,                      XK_f,           setlayout,      {.v = &layouts[1]} },
-    { MODKEY,                       XK_m,           setlayout,      {.v = &layouts[2]} },
-    { MODKEY,                       XK_comma,       setlayout,      {.v = &layouts[3]} },
-    { MODKEY|ShiftMask,             XK_comma,       setlayout,      {.v = &layouts[4]} },
-    { MODKEY,                       XK_space,       setlayout,      {0} },
-    { MODKEY|ShiftMask,             XK_space,       togglefloating, {0} },
+    { ALT,                 XK_i,           incnmaster,     {.i = +1 } },
+    { ALT,                 XK_d,           incnmaster,     {.i = -1 } },
+    { MODKEY,              XK_h,           setmfact,       {.f = -0.05} },
+    { MODKEY,              XK_l,           setmfact,       {.f = +0.05} },
+    { MODKEY|SHIFT,        XK_Return,      zoom,           {0} },
+    
+    /* Layout Selection */
+    { MODKEY,              XK_t,           setlayout,      {.v = &layouts[0]} },
+    { ALT,                 XK_f,           setlayout,      {.v = &layouts[1]} },
+    { MODKEY,              XK_m,           setlayout,      {.v = &layouts[2]} },
+    { MODKEY,              XK_comma,       setlayout,      {.v = &layouts[3]} },
+    { MODKEY|SHIFT,        XK_comma,       setlayout,      {.v = &layouts[4]} },
+    { MODKEY,              XK_space,       setlayout,      {0} },
+    { MODKEY|SHIFT,        XK_space,       togglefloating, {0} },
 
     /* Tag Navigation */
-    { MODKEY,                       XK_Tab,         shiftview,      {.i = +1 } },
-    { MODKEY|ShiftMask,             XK_Tab,         shiftview,      {.i = -1 } },
-    { MODKEY2,                      XK_Tab,         view,           {0} },
-    { MODKEY,                       XK_0,           view,           {.ui = ~0 } },
-    { MODKEY|ShiftMask,             XK_0,           tag,            {.ui = ~0 } },
-
-	/* Multi-Monitor */
-    { MODKEY2,                      XK_comma,       focusmon,       {.i = -1 } },
-    { MODKEY2,                      XK_period,      focusmon,       {.i = +1 } },
-    { MODKEY|ShiftMask,             XK_comma,       tagmon,         {.i = -1 } },
-    { MODKEY|ShiftMask,             XK_period,      tagmon,         {.i = +1 } },
+    { MODKEY,              XK_Tab,         shiftview,      {.i = +1 } },
+    { MODKEY|SHIFT,        XK_Tab,         shiftview,      {.i = -1 } },
+    { ALT,                 XK_Tab,         view,           {0} },
+    { MODKEY,              XK_0,           view,           {.ui = ~0 } },
+    { MODKEY|SHIFT,        XK_0,           tag,            {.ui = ~0 } },
     
-	/* Client */
-
     /* Tag Keys */
-    TAGKEYS(                        XK_1,                          0)
-    TAGKEYS(                        XK_2,                          1)
-    TAGKEYS(                        XK_3,                          2)
-    TAGKEYS(                        XK_4,                          3)
-    TAGKEYS(                        XK_5,                          4)
-    TAGKEYS(                        XK_6,                          5)
-    TAGKEYS(                        XK_7,                          6)
-    TAGKEYS(                        XK_8,                          7)
-    TAGKEYS(                        XK_9,                          8)
+    TAGKEYS(               XK_1,                          0)
+    TAGKEYS(               XK_2,                          1)
+    TAGKEYS(               XK_3,                          2)
+    TAGKEYS(               XK_4,                          3)
+    TAGKEYS(               XK_5,                          4)
+    TAGKEYS(               XK_6,                          5)
+    TAGKEYS(               XK_7,                          6)
+    TAGKEYS(               XK_8,                          7)
+    TAGKEYS(               XK_9,                          8)
 };
 
 /* Buttons */
